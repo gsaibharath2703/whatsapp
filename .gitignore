@@ -1,0 +1,66 @@
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+backend/.venv/
+backend/storage/
+backend/*.log
+backend/uvicorn.log
+backend/uvicorn.err.log
+
+# Alembic compiled migrations
+backend/alembic/versions/__pycache__/
+
+# ----- Node / Next.js -----
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+frontend/*.log
+frontend/.turbo/
+
+# ----- Local env (NEVER commit secrets) -----
+.env
+.env.local
+.env.production
+.env.production.local
+backend/.env
+backend/.env.local
+backend/.env.production
+frontend/.env.local
+frontend/.env.production
+
+# ----- Local PostgreSQL data -----
+infra/pgdata/
+infra/postgres-data/
+infra/postgres-logs/
+
+# ----- OS / IDE -----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ----- Backups -----
+*.sql
+*.sql.gz
+*.tar.gz
+backups/
+
+# ----- Build artefacts -----
+dist/
+build/
+*.egg-info/
+
+# ----- Docker -----
+docker-compose.override.yml

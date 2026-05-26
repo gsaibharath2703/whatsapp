@@ -1,0 +1,22 @@
+# Caddy 2 config — drop-in TLS + reverse proxy alternative to nginx.
+# Caddy issues + renews Let's Encrypt certs automatically.
+#
+# Usage:
+#   sudo cp Caddyfile /etc/caddy/Caddyfile
+#   sudo systemctl reload caddy
+
+app.your-domain.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3000
+}
+
+api.your-domain.com {
+    encode zstd gzip
+    @ws path /ws/*
+    reverse_proxy @ws 127.0.0.1:8000 {
+        header_up Connection {http.request.header.connection}
+        header_up Upgrade {http.request.header.upgrade}
+        flush_interval -1
+    }
+    reverse_proxy 127.0.0.1:8000
+}

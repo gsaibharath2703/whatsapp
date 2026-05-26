@@ -1,0 +1,64 @@
+version: "3.9"
+
+# Reference docker-compose for production-ish local deployment.
+# Use:
+#   cp backend/.env.example backend/.env
+#   cp frontend/.env.example frontend/.env.local
+#   docker compose up --build
+# The Postgres data directory is mounted from infra/postgres-data so it survives restarts.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: ionora-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: whatsapp_new_automation
+      POSTGRES_USER: whatsapp_new_user
+      POSTGRES_PASSWORD: whatsapp_new_password
+    ports:
+      - "5434:5432"
+    volumes:
+      - ./infra/postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U whatsapp_new_user -d whatsapp_new_automation"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: ionora-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://whatsapp_new_user:whatsapp_new_password@postgres:5432/whatsapp_new_automation
+      DATABASE_URL_SYNC: postgresql+psycopg2://whatsapp_new_user:whatsapp_new_password@postgres:5432/whatsapp_new_automation
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8000
+      FRONTEND_URL: http://localhost:3000
+      JWT_SECRET: change-me-please-32-bytes-minimum
+      CORS_ALLOWED_ORIGINS: http://localhost:3000
+      ENABLE_WEBHOOK_WORKER: "true"
+      ENABLE_CAMPAIGN_WORKER: "true"
+      WHATSAPP_GRAPH_API_VERSION: v25.0
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/storage:/app/storage
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: ionora-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"

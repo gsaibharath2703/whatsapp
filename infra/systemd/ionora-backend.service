@@ -1,0 +1,32 @@
+[Unit]
+Description=IonoraConnect FastAPI backend (uvicorn)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=ionora
+Group=ionora
+WorkingDirectory=/opt/ionora/Whatsapp_New_Automation/backend
+EnvironmentFile=/opt/ionora/Whatsapp_New_Automation/backend/.env
+ExecStartPre=/opt/ionora/Whatsapp_New_Automation/backend/.venv/bin/alembic upgrade head
+ExecStart=/opt/ionora/Whatsapp_New_Automation/backend/.venv/bin/uvicorn app.main:app \
+    --host 127.0.0.1 \
+    --port 8000 \
+    --workers 4 \
+    --proxy-headers \
+    --forwarded-allow-ips '*'
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=30
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/ionora/Whatsapp_New_Automation/backend/storage
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

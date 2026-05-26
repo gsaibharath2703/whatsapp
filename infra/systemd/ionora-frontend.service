@@ -1,0 +1,25 @@
+[Unit]
+Description=IonoraConnect Next.js frontend
+After=network.target
+
+[Service]
+Type=simple
+User=ionora
+Group=ionora
+WorkingDirectory=/opt/ionora/Whatsapp_New_Automation/frontend
+EnvironmentFile=/opt/ionora/Whatsapp_New_Automation/frontend/.env.local
+ExecStart=/usr/bin/npx next start -p 3000
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=30
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/ionora/Whatsapp_New_Automation/frontend/.next
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

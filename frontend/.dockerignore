@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.turbo/
+out/
+.git/
+.gitignore
+*.log
+.env
+.env.local
+.env.production
+tsconfig.tsbuildinfo

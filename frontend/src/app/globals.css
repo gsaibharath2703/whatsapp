@@ -1,0 +1,150 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 248 249 251;
+  --foreground: 15 17 21;
+  --muted: 113 113 122;
+  --card: 255 255 255;
+  --card-border: 228 228 231;
+  --ring: 9 187 156;
+}
+
+.dark {
+  --background: 15 17 21;
+  --foreground: 244 244 245;
+  --muted: 161 161 170;
+  --card: 24 24 27;
+  --card-border: 39 39 42;
+  --ring: 45 200 169;
+}
+
+@layer base {
+  html {
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  html,
+  body {
+    background: rgb(var(--background));
+    color: rgb(var(--foreground));
+    min-height: 100%;
+  }
+  /* Smooth scrolling everywhere, but respect reduced-motion. */
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+  /* Branded focus ring */
+  :where(button, a, input, textarea, select):focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(var(--ring), 0.25);
+    border-radius: 0.5rem;
+  }
+  /* Selection */
+  ::selection {
+    background: rgba(9, 187, 156, 0.25);
+    color: rgb(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .surface {
+    background: rgb(var(--background));
+    color: rgb(var(--foreground));
+  }
+  .surface-card {
+    background: rgb(var(--card));
+    border-color: rgb(var(--card-border));
+  }
+  .text-muted {
+    color: rgb(var(--muted));
+  }
+  /* Custom scrollbar */
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(113, 113, 122, 0.35) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: rgba(113, 113, 122, 0.35);
+    border-radius: 999px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(113, 113, 122, 0.55);
+  }
+  /* Glass blur for sticky chrome */
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+  }
+  .dark .glass {
+    background: rgba(24, 24, 27, 0.7);
+  }
+  /* Shimmer used by Skeleton */
+  .shimmer {
+    background-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.06) 50%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    background-size: 800px 100%;
+    background-repeat: no-repeat;
+    animation: shimmer 1.6s linear infinite;
+  }
+  .dark .shimmer {
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+  /* Subtle row hover with reveal of right-side actions */
+  .row-actions {
+    opacity: 0;
+    transform: translateX(4px);
+    transition: opacity 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  tr:hover .row-actions,
+  .row-actions:focus-within {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  /* Soft separators */
+  .divide-soft > * + * {
+    border-top: 1px solid rgb(var(--card-border));
+  }
+}
+
+/* Sonner toast theming */
+[data-sonner-toaster] {
+  --normal-bg: rgb(var(--card));
+  --normal-text: rgb(var(--foreground));
+  --normal-border: rgb(var(--card-border));
+}
